@@ -1,0 +1,167 @@
+// ============================================================
+//  calculator.test.js  –  Selenium WebDriver Test Suite
+//  Tests the Calculator Web Application (app/index.html)
+// ============================================================
+
+const { Builder, By, until } = require('selenium-webdriver');
+const path = require('path');
+
+// ── Helpers ──────────────────────────────────────────────────
+const APP_URL = 'file://' + path.resolve(__dirname, '../app/index.html');
+let passed = 0, failed = 0;
+
+async function assert(label, actual, expected) {
+  if (String(actual).trim() === String(expected).trim()) {
+    console.log(`  ✅ PASS │ ${label}`);
+    passed++;
+  } else {
+    console.log(`  ❌ FAIL │ ${label}`);
+    console.log(`         Expected : "${expected}"`);
+    console.log(`         Got      : "${actual}"`);
+    failed++;
+  }
+}
+
+async function sleep(ms) {
+  return new Promise(r => setTimeout(r, ms));
+}
+
+// ── Test Runner ───────────────────────────────────────────────
+async function runTests() {
+  let driver;
+
+  try {
+    // ── Setup: launch Chrome in headless mode ─────────────────
+    const chrome = require('selenium-webdriver/chrome');
+    const options = new chrome.Options();
+    options.addArguments('--headless=new');   // run without UI
+    options.addArguments('--no-sandbox');
+    options.addArguments('--disable-dev-shm-usage');
+
+    driver = await new Builder()
+      .forBrowser('chrome')
+      .setChromeOptions(options)
+      .build();
+
+    console.log('\n╔══════════════════════════════════════════════╗');
+    console.log('║   Selenium Calculator Test Suite              ║');
+    console.log('╚══════════════════════════════════════════════╝\n');
+
+    // ── Test 1: Page Title ────────────────────────────────────
+    console.log('📋 Test 1: Page Title Validation');
+    await driver.get(APP_URL);
+    const title = await driver.getTitle();
+    await assert('Page title is "Calculator App"', title, 'Calculator App');
+
+    // ── Test 2: Addition ──────────────────────────────────────
+    console.log('\n📋 Test 2: Addition (10 + 5 = 15)');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('num1')).sendKeys('10');
+    await driver.findElement(By.id('num2')).sendKeys('5');
+    await driver.findElement(By.id('addBtn')).click();
+    await sleep(300);
+    const addResult = await driver.findElement(By.id('result')).getText();
+    await assert('Addition result is "Result: 15"', addResult, 'Result: 15');
+
+    // ── Test 3: Subtraction ───────────────────────────────────
+    console.log('\n📋 Test 3: Subtraction (20 - 8 = 12)');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('num1')).sendKeys('20');
+    await driver.findElement(By.id('num2')).sendKeys('8');
+    await driver.findElement(By.id('subtractBtn')).click();
+    await sleep(300);
+    const subResult = await driver.findElement(By.id('result')).getText();
+    await assert('Subtraction result is "Result: 12"', subResult, 'Result: 12');
+
+    // ── Test 4: Multiplication ────────────────────────────────
+    console.log('\n📋 Test 4: Multiplication (6 × 7 = 42)');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('num1')).sendKeys('6');
+    await driver.findElement(By.id('num2')).sendKeys('7');
+    await driver.findElement(By.id('multiplyBtn')).click();
+    await sleep(300);
+    const mulResult = await driver.findElement(By.id('result')).getText();
+    await assert('Multiplication result is "Result: 42"', mulResult, 'Result: 42');
+
+    // ── Test 5: Division ─────────────────────────────────────
+    console.log('\n📋 Test 5: Division (100 ÷ 4 = 25)');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('num1')).sendKeys('100');
+    await driver.findElement(By.id('num2')).sendKeys('4');
+    await driver.findElement(By.id('divideBtn')).click();
+    await sleep(300);
+    const divResult = await driver.findElement(By.id('result')).getText();
+    await assert('Division result is "Result: 25"', divResult, 'Result: 25');
+
+    // ── Test 6: Divide by Zero ────────────────────────────────
+    console.log('\n📋 Test 6: Divide by Zero Error Handling');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('num1')).sendKeys('50');
+    await driver.findElement(By.id('num2')).sendKeys('0');
+    await driver.findElement(By.id('divideBtn')).click();
+    await sleep(300);
+    const errMsg = await driver.findElement(By.id('error')).getText();
+    await assert('Shows divide-by-zero error', errMsg, 'Error: Cannot divide by zero!');
+
+    // ── Test 7: Empty Input Validation ───────────────────────
+    console.log('\n📋 Test 7: Empty Input Validation');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('addBtn')).click();
+    await sleep(300);
+    const validationMsg = await driver.findElement(By.id('error')).getText();
+    await assert('Shows empty-input error', validationMsg,
+      'Please enter valid numbers in both fields.');
+
+    // ── Test 8: Negative Numbers ──────────────────────────────
+    console.log('\n📋 Test 8: Negative Number Support (-5 + -3 = -8)');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('num1')).sendKeys('-5');
+    await driver.findElement(By.id('num2')).sendKeys('-3');
+    await driver.findElement(By.id('addBtn')).click();
+    await sleep(300);
+    const negResult = await driver.findElement(By.id('result')).getText();
+    await assert('Negative addition result is "Result: -8"', negResult, 'Result: -8');
+
+    // ── Test 9: Decimal Numbers ───────────────────────────────
+    console.log('\n📋 Test 9: Decimal Number Support (1.5 × 2 = 3)');
+    await driver.get(APP_URL);
+    await driver.findElement(By.id('num1')).sendKeys('1.5');
+    await driver.findElement(By.id('num2')).sendKeys('2');
+    await driver.findElement(By.id('multiplyBtn')).click();
+    await sleep(300);
+    const decResult = await driver.findElement(By.id('result')).getText();
+    await assert('Decimal multiplication result is "Result: 3"', decResult, 'Result: 3');
+
+    // ── Test 10: UI Elements Visible ─────────────────────────
+    console.log('\n📋 Test 10: UI Elements Are Present on Page');
+    await driver.get(APP_URL);
+    const num1  = await driver.findElement(By.id('num1')).isDisplayed();
+    const num2  = await driver.findElement(By.id('num2')).isDisplayed();
+    const addB  = await driver.findElement(By.id('addBtn')).isDisplayed();
+    const divB  = await driver.findElement(By.id('divideBtn')).isDisplayed();
+    await assert('num1 input is visible',  num1, true);
+    await assert('num2 input is visible',  num2, true);
+    await assert('Add button is visible',  addB, true);
+    await assert('Divide button visible',  divB, true);
+
+  } catch (err) {
+    console.error('\n🔴 Unexpected error during test execution:', err.message);
+    failed++;
+  } finally {
+    if (driver) await driver.quit();
+
+    // ── Summary ───────────────────────────────────────────────
+    const total = passed + failed;
+    console.log('\n╔══════════════════════════════════════════════╗');
+    console.log('║              TEST SUMMARY                     ║');
+    console.log('╠══════════════════════════════════════════════╣');
+    console.log(`║  Total  : ${String(total).padEnd(35)}║`);
+    console.log(`║  Passed : ${String(passed).padEnd(35)}║`);
+    console.log(`║  Failed : ${String(failed).padEnd(35)}║`);
+    console.log('╚══════════════════════════════════════════════╝\n');
+
+    process.exit(failed > 0 ? 1 : 0);
+  }
+}
+
+runTests();

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Calculator App</title>
+  <style>
+    body { font-family: Arial, sans-serif; display: flex; justify-content: center; align-items: center; height: 100vh; background: #f0f0f0; margin: 0; }
+    .calculator { background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.1); width: 300px; }
+    h2 { text-align: center; color: #333; margin-bottom: 20px; }
+    input { width: 100%; padding: 10px; margin: 6px 0; border: 1px solid #ccc; border-radius: 6px; font-size: 16px; box-sizing: border-box; }
+    .buttons { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    button { padding: 12px; font-size: 15px; border: none; border-radius: 6px; cursor: pointer; transition: background 0.2s; }
+    #addBtn    { background: #4CAF50; color: white; }
+    #subtractBtn { background: #2196F3; color: white; }
+    #multiplyBtn { background: #FF9800; color: white; }
+    #divideBtn  { background: #9C27B0; color: white; }
+    button:hover { opacity: 0.85; }
+    #result { margin-top: 20px; padding: 14px; background: #e8f5e9; border-radius: 6px; font-size: 18px; font-weight: bold; text-align: center; color: #2e7d32; min-height: 24px; }
+    #error  { color: red; text-align: center; font-size: 14px; min-height: 18px; margin-top: 6px; }
+  </style>
+</head>
+<body>
+<div class="calculator">
+  <h2>🧮 Calculator</h2>
+  <input type="number" id="num1" placeholder="Enter first number" />
+  <input type="number" id="num2" placeholder="Enter second number" />
+  <div class="buttons">
+    <button id="addBtn"      onclick="calculate('add')">➕ Add</button>
+    <button id="subtractBtn" onclick="calculate('subtract')">➖ Subtract</button>
+    <button id="multiplyBtn" onclick="calculate('multiply')">✖ Multiply</button>
+    <button id="divideBtn"   onclick="calculate('divide')">➗ Divide</button>
+  </div>
+  <div id="result"></div>
+  <div id="error"></div>
+</div>
+
+<script>
+  function calculate(operation) {
+    const n1 = parseFloat(document.getElementById('num1').value);
+    const n2 = parseFloat(document.getElementById('num2').value);
+    const errorEl  = document.getElementById('error');
+    const resultEl = document.getElementById('result');
+
+    errorEl.textContent  = '';
+    resultEl.textContent = '';
+
+    if (isNaN(n1) || isNaN(n2)) {
+      errorEl.textContent = 'Please enter valid numbers in both fields.';
+      return;
+    }
+
+    let result;
+    switch (operation) {
+      case 'add':      result = n1 + n2; break;
+      case 'subtract': result = n1 - n2; break;
+      case 'multiply': result = n1 * n2; break;
+      case 'divide':
+        if (n2 === 0) { errorEl.textContent = 'Error: Cannot divide by zero!'; return; }
+        result = n1 / n2;
+        break;
+    }
+    resultEl.textContent = `Result: ${result}`;
+  }
+</script>
+</body>
+</html>

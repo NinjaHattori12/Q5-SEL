@@ -1,0 +1,173 @@
+Here is a breakdown of the key parts written inside that file:
+
+1 — Driver Setup (lines at the top)
+This is where Selenium is configured to use Chrome in headless mode. It launches an invisible Chrome browser when the tests start.
+
+const chrome = require('selenium-webdriver/chrome');
+const options = new chrome.Options();
+options.addArguments('--headless=new');
+
+driver = await new Builder()
+  .forBrowser('chrome')
+  .setChromeOptions(options)
+  .build();
+
+2 — Opening the Web App
+This tells Selenium to open your index.html file in the browser.
+
+await driver.get(APP_URL);
+
+
+3 — Interacting with the Page
+This is how Selenium finds elements by their HTML id, types numbers into the inputs, and clicks buttons.
+
+await driver.findElement(By.id('num1')).sendKeys('10');
+await driver.findElement(By.id('num2')).sendKeys('5');
+await driver.findElement(By.id('addBtn')).click();
+
+
+4 — Validating the Output
+This reads the result text from the page and compares it to the expected value. If they match, the test passes.
+
+const addResult = await driver.findElement(By.id('result')).getText();
+await assert('Addition result is "Result: 15"', addResult, 'Result: 15');
+
+
+5 — Closing the Browser
+After all tests finish, this shuts down the Chrome instance cleanly.
+
+await driver.quit();
+
+
+##### HOW TO EXPLAIN
+
+
+What to Say When the Examiner Asks "What Have You Done?"
+Start with this:
+"I have developed a simple Calculator web application using HTML and JavaScript, and then written automated Selenium test scripts using Node.js to test that application. I executed the tests and validated all expected outputs."
+
+When They Ask "What is Selenium?"
+Say this:
+"Selenium is an open-source automation testing framework used to test web applications. It simulates real user actions like clicking buttons, typing into input fields, and reading output from the screen — all done automatically without any manual interaction."
+
+When They Ask "What is the Web Application You Built?"
+Say this:
+"I built a Calculator web application using HTML, CSS, and JavaScript. It has two number input fields and four buttons — Add, Subtract, Multiply, and Divide. When the user enters two numbers and clicks a button, the result is displayed on the screen. It also handles edge cases like divide by zero and empty inputs."
+
+When They Ask "What Test Scripts Did You Write?"
+Say this:
+"I wrote 10 test cases inside a file called calculator.test.js using the selenium-webdriver library in Node.js. Each test opens the web application in a headless Chrome browser, interacts with the page just like a real user would, reads the output from the screen, and checks whether it matches the expected result."
+Then list the tests:
+
+Test 1 checks the page title is correct
+Tests 2 to 5 verify addition, subtraction, multiplication, and division give correct answers
+Test 6 checks that dividing by zero shows an error message
+Test 7 checks that empty inputs show a validation error
+Test 8 checks that negative numbers work correctly
+Test 9 checks that decimal numbers work correctly
+Test 10 checks that all UI elements like buttons and inputs are visible on the page
+
+
+When They Ask "How Did You Execute the Tests?"
+Say this:
+"I used Node.js and npm to run the tests. After installing the selenium-webdriver package using npm install, I ran the command npm test in the terminal. Selenium automatically launched Chrome in headless mode, meaning Chrome runs invisibly in the background. It opened the HTML file, performed all the interactions, and printed the pass or fail result for each test in the terminal."
+
+When They Ask "What Were the Results?"
+Say this:
+"All 13 assertions across 10 test cases passed with zero failures. The total showed 13 passed and 0 failed, which confirms that the web application is working correctly for all normal cases as well as edge cases like divide by zero, empty input, negative numbers, and decimal numbers."
+
+When They Ask "What is Headless Mode?"
+Say this:
+"Headless mode means Chrome runs in the background without opening a visible browser window. It is commonly used in automated testing because it is faster and does not require a display screen. The tests still run exactly the same way — it just happens invisibly."
+
+When They Ask "What is the Role of ChromeDriver?"
+Say this:
+"ChromeDriver is a tool that acts as a bridge between the Selenium script and the Chrome browser. It translates Selenium commands into actions that Chrome can understand and execute. In selenium-webdriver version 4, ChromeDriver is managed automatically, so I did not need to install it separately."
+
+One-Line Summary to End With
+"In short, I built a web application, wrote automated test scripts using Selenium WebDriver, executed them using Node.js, and successfully validated all expected outputs — demonstrating the complete Selenium testing workflow."
+
+
+
+######### HOW NODE IS USED
+
+
+How the Tests Are Executed Using Node.js
+
+When you type npm test in the terminal, Node.js is what actually runs the test file. Here is the chain of what happens:
+
+Step 1 — npm test triggers Node.js
+Inside package.json, this line is written:
+
+"scripts": {
+  "test": "node tests/calculator.test.js"
+}
+
+So when you type npm test, npm simply reads this line and runs node tests/calculator.test.js behind the scenes. It is exactly the same as typing that command yourself directly.
+
+Step 2 — Node.js reads and executes the JavaScript file
+Node.js is a runtime environment that allows JavaScript to run outside the browser — directly on your computer. It reads your calculator.test.js file line by line and executes it.
+
+Step 3 — Node.js loads the selenium-webdriver library
+At the top of the test file, this line is written:
+
+const { Builder, By, until } = require('selenium-webdriver');
+
+Node.js sees the require keyword and goes into the node_modules folder, finds the selenium-webdriver package that was installed by npm install, and loads it into memory.
+
+Step 4 — Selenium uses ChromeDriver to launch Chrome
+Once selenium-webdriver is loaded, this code runs:
+
+driver = await new Builder()
+  .forBrowser('chrome')
+  .setChromeOptions(options)
+  .build();
+
+Node.js tells selenium-webdriver to start Chrome. Selenium-webdriver internally starts ChromeDriver, which then launches a real Chrome browser process in the background.
+
+Step 5 — Node.js executes each test one by one
+Node.js runs the runTests() function which is an async function. Each test uses await which means Node.js waits for one test to fully complete before moving to the next. For example:
+
+await driver.findElement(By.id('num1')).sendKeys('10');
+await driver.findElement(By.id('num2')).sendKeys('5');
+await driver.findElement(By.id('addBtn')).click();
+
+Node.js sends each of these commands to ChromeDriver, ChromeDriver performs the action in Chrome, and then control returns back to Node.js to run the next line.
+
+Step 6 — Node.js prints the results
+After each test, the assert function runs and Node.js prints either ✅ PASS or ❌ FAIL directly to your terminal using console.log.
+
+Step 7 — Node.js closes Chrome and exits
+After all tests finish, Node.js runs:
+
+await driver.quit();
+process.exit(failed > 0 ? 1 : 0);
+
+This tells ChromeDriver to shut down Chrome, and then Node.js itself stops running.
+
+
+
+
+In One Line to Tell the Examiner
+
+"npm test is just a shortcut that runs the command node tests/calculator.test.js. Node.js acts as the engine that reads and runs the JavaScript test file, loads the Selenium library, and controls Chrome through ChromeDriver to perform and validate each test automatically."
+
+
+LINK
+https://claude.ai/share/f631d1f4-ef12-4f8d-8d52-7cee1d11a317
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

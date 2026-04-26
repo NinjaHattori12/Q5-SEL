@@ -1,0 +1,83 @@
+Q5. Selenium Testing for Web Application (15 Marks) 
+Develop a simple JavaScript program and: 
+● Write Selenium test scripts 
+● Execute automated tests 
+● Validate expected outputs
+
+Give proper steps in details to perform it
+Explain steps where to run it
+
+
+Prerequisites to Install
+
+Step 1 — Install Node.js
+
+Go to https://nodejs.org and download the LTS version (v18 or higher). After installing, verify it works by opening your terminal and typing:
+node --version
+npm --version
+
+Step 2 — Install Google Chrome
+Download and install Google Chrome from https://google.com/chrome if it is not already on your machine.
+
+
+selenium-project/
+├── app/
+│   └── index.html
+├── tests/
+│   └── calculator.test.js
+└── package.json
+
+Installing Dependencies
+
+Step 7 — Install selenium-webdriver
+Make sure your terminal is inside the selenium-project folder, then run:
+npm install
+
+This downloads the selenium-webdriver library into a node_modules folder. It also automatically manages ChromeDriver for you, so you do not need to install ChromeDriver separately. Wait for it to finish — it may take 30 to 60 seconds.
+
+Running the Tests
+
+Step 8 — Execute the test suite
+Still inside selenium-project, run:
+npm test
+
+What happens behind the scenes: Node.js executes the test file, which tells Selenium to launch Chrome in headless mode (no visible browser window opens), navigate to your index.html file, interact with the calculator buttons by simulating real clicks and keyboard input, read the result text from the page, and compare it to the expected value.
+
+Step 9 — Alternative command if npm test fails
+If the above does not work, run the test file directly:
+node tests/calculator.test.js
+
+
+Reading the Output
+Step 10 — Understand the results
+
+
+Troubleshooting
+Step 11 — Chrome not found error
+If you see an error saying Chrome cannot be found, on Ubuntu or Debian Linux run:
+
+sudo apt-get install -y google-chrome-stable
+
+On Windows or Mac, simply install Chrome from the official website.
+
+
+Step 12 — ChromeDriver version mismatch
+If you get a version mismatch error between Chrome and ChromeDriver, update selenium-webdriver to its latest version:
+npm install selenium-webdriver@latest
+
+Step 13 — View the app manually
+If you want to open the calculator in your browser to see what it looks like before testing, run one of these depending on your OS:
+open app/index.html          # Mac
+start app/index.html         # Windows
+xdg-open app/index.html      # Linux
+
+
+
+
+
+
+
+
+
+
+

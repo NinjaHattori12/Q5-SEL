@@ -1,0 +1,12 @@
+{
+  "name": "selenium-calculator-tests",
+  "version": "1.0.0",
+  "description": "Selenium WebDriver tests for Calculator Web App",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/calculator.test.js"
+  },
+  "dependencies": {
+    "selenium-webdriver": "^4.18.1"
+  }
+}
